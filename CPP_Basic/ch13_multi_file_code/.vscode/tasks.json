@@ -1,0 +1,27 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "type": "cppbuild",
+      "label": "Build multi-file C++ project",
+      "command": "C:\\msys64\\ucrt64\\bin\\g++.exe",
+      "args": [
+        "main.cpp",
+        "utils/greet.cpp",
+        "-o",
+        "main.exe",
+        "-g",
+        "-fdiagnostics-color=always"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": ["$gcc"],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "detail": "Manual multi-file C++ build task"
+    }
+  ]
+}
