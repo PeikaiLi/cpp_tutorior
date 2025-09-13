@@ -103,8 +103,15 @@
 
 你可以重复安装命令：
 
-    pacman -Syu
-    pacman -S mingw-w64-ucrt-x86_64-toolchain
+```bash
+pacman -Syu
+pacman -S mingw-w64-ucrt-x86_64-toolchain
+pacman -S mingw-w64-ucrt-x86_64-toolchain mingw-w64-ucrt-x86_64-openblas mingw-w64-ucrt-x86_64-lapack
+pacman -S make
+```
+
+
+
 
 终端必须是：
 
@@ -113,6 +120,37 @@
 路径必须是：
 
     /ucrt64/bin/g++
+
+```bash
+pacman -Q mingw-w64-ucrt-x86_64-openblas
+pacman -Q mingw-w64-ucrt-x86_64-lapack
+
+# check 
+Peikai_Li@LPK UCRT64 ~
+$ pacman -Q mingw-w64-ucrt-x86_64-openblas
+
+mingw-w64-ucrt-x86_64-openblas 0.3.30-2
+
+Peikai_Li@LPK UCRT64 ~
+$
+
+Peikai_Li@LPK UCRT64 ~
+$ pacman -Q mingw-w64-ucrt-x86_64-lapack
+
+mingw-w64-ucrt-x86_64-lapack 3.12.1-1
+
+
+Peikai_Li@LPK UCRT64 /d/document/cpp_leaning/cpp_tutorior/Lapack_test
+$ make clean
+make
+rm -f test.exe *.o
+g++ -O2 -std=c++17 -o test.exe lapack_test.cpp -lopenblas
+
+make clean
+make
+./test.exe
+
+```
 
 
 
